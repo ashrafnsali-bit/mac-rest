@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAC rest | melhor قائمة الطعام والطلب أونلاين</title>
+  <meta name="description" content="مطعم MAC rest — أطباق شهية، توصيل سريع، طلب أونلاين في جدة." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- إشعار الإضافة للسلة -->
+  <div class="toast" id="toast">
+    <div class="toast-body">
+      <i class="fa-solid fa-check-circle"></i>
+      <span id="toast-msg">تمت إضافة الوجبة إلى سلة طلباتك</span>
+    </div>
+  </div>
+
+  <!-- شريط التنقل -->
+  <header class="header" id="header">
+    <div class="container nav">
+      <a href="#" class="logo">
+        <div class="logo-mark">M</div>
+        <span>MAC <strong>rest</strong></span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="فتح القائمة">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-menu" id="nav-menu">
+        <ul>
+          <li><a href="#home">الرئيسية</a></li>
+          <li><a href="#menu">القائمة</a></li>
+          <li><a href="#offers">العروض</a></li>
+          <li><a href="#branches">فروع جدة</a></li>
+          <li><a href="#about">عن المطعم</a></li>
+          <li><a href="#contact">اتصل بنا</a></li>
+        </ul>
+        <a href="#" class="btn btn-primary nav-btn">طلب الآن</a>
+      </nav>
+    </div>
+
+    <div class="cart-wrap" id="cart-wrap">
+      <button class="cart-btn" id="cart-btn" aria-label="سلة الطلبات">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- السلة الجانبية -->
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h2>سلة طلباتك</h2>
+      <button class="close-cart" id="close-cart" aria-label="إغلاق السلة">×</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <!-- تُملأ عبر جافاسكربت -->
+      <div class="empty-cart">
+        <i class="fa-solid fa-basket-shopping"></i>
+        <p>سلة طلباتك فارغة</p>
+        <p class="muted">أضف أطباقاً من القائمة لبدء طلبك</p>
+      </div>
+    </div>
+    <div class="cart-footer" id="cart-footer">
+      <div class="cart-total">
+        <span>المجموع:</span>
+        <span id="cart-total">0.00 ريال</span>
+      </div>
+      <button class="btn btn-full btn-primary" id="checkout-btn">إتمام الطلب</button>
+    </div>
+  </div>
+  <div class="cart-overlay" id="cart-overlay"></div>
+
+  <!-- القسم البطولي -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="container hero-content">
+      <span class="badge">جديد في جدة</span>
+      <h1>طعم يجمعك مع من تحب <br><strong>في كل قضمة</strong></h1>
+      <p>مأكولات شرق أوسطية وعالمية تُحضّر بمكونات طازجة يومياً، مع توصيل سريع إلى باب منزلك في جدة.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn btn-primary btn-lg">استعرض القائمة</a>
+        <a href="#branches" class="btn btn-outline btn-lg">اعرف أقرب فرع</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <i class="fa-solid fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- العروض -->
+  <section class="offers" id="offers">
+    <div class="container">
+      <div class="section-head">
+        <h2>عروض الأسبوع</h2>
+        <p>استمتع بأفضل価格 على أطباقنا المفضلة</p>
+      </div>
+      <div class="offers-grid" id="offers-grid">
+        <!-- تُملأ عبر جافاسكربت -->
+      </div>
+    </div>
+  </section>
+
+  <!-- القائمة -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <div class="section-head">
+        <h2>قائمة الطعام</h2>
+        <p>أطباق تُحضّر بعناية لشخصياتك المفضلة</p>
+      </div>
+
+      <div class="menu-filters" id="menu-filters">
+        <!-- أزرار التصفية تُنشأ عبر جافاسكربت -->
+      </div>
+
+      <div class="menu-grid" id="menu-grid">
+        <!-- بطاقات الأطباق تُنشأ عبر جافاسكربت -->
+      </div>
+    </div>
+  </section>
+
+  <!-- الفروع -->
+  <section class="branches" id="branches">
+    <div class="container">
+      <div class="section-head">
+        <h2>فروعنا في جدة</h2>
+        <p>زورنا في أقرب فرع إليك أو طلب التوصيل</p>
+      </div>
+      <div class="branches-grid" id="branches-grid">
+        <!-- بطاقات الفروع تُنشأ عبر جافاسكربت -->
+      </div>
+    </div>
+  </section>
+
+  <!-- عن المطعم -->
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div class="about-img">
+        <div class="about-img-wrap"></div>
+        <div class="about-stamp">
+          <i class="fa-solid fa-star"></i>
+          <span>تقييم 4.9 / 5</span>
+        </div>
+      </div>
+      <div class="about-text">
+        <h2>عن <strong>MAC rest</strong></h2>
+        <p>بدأت قصتنا في جدة بشغف بسيط لتقديم أطيب المأكولات بأفضل المكونات. نؤمن بأن الطعام ليس مجرد وجبة، بل تجربة تجمع Familie و الأصدقاء حول طاولة واحدة.</p>
+        <ul class="about-list">
+          <li><i class="fa-solid fa-check"></i> مكونات طازجة تُسلم يومياً</li>
+          <li><i class="fa-solid fa-check"></i> تحضير يدوي بأيدي طهاة محترفين</li>
+          <li><i class="fa-solid fa-check"></i> توصيل سريع وموثوق في جميع أحياء جدة</li>
+          <li><i class="fa-solid fa-check"></i> خدمة عملاء على مدار الساعة</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">تواصل معنا</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- الاتصال -->
+  <section class="contact" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-form-wrap">
+        <div class="section-head">
+          <h2>اتصل بنا</h2>
+          <p>لأي استفسار أو طلب خاص، راسلنا وسنرد عليك في أقرب وقت.</p>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <div class="form-group">
+            <label>اسمك الكامل</label>
+            <input type="text" name="name" placeholder="أدخل اسمك" required />
+          </div>
+          <div class="form-group">
+            <label>بريدك الإلكتروني</label>
+            <input type="email" name="email" placeholder="example@mail.com" required />
+          </div>
+          <div class="form-group">
+            <label>رقم هاتفك</label>
+            <input type="tel" name="phone" placeholder="05xxxxxxxx" required />
+          </div>
+          <div class="form-group">
+            <label>رسالتك</label>
+            <textarea name="message" rows="5" placeholder="كيف يمكننا مساعدتك؟" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">إرسال الرسالة</button>
+        </form>
+      </div>
+      <div class="contact-info">
+        <div class="info-card">
+          <i class="fa-solid fa-location-dot"></i>
+          <div>
+            <h3>المقر الرئيسي — جدة</h3>
+            <p>شارع التحلية، север، جدة 23456، السعودية</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <i class="fa-solid fa-clock"></i>
+          <div>
+            <h3>ساعات العمل</h3>
+            <p>السبت – الخميس: 12:00 م – 12:00 ص<br>الجمعة: 1:00 م – 12:00 ص</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <i class="fa-solid fa-phone"></i>
+          <div>
+            <h3>خدمات العملاء</h3>
+            <p>9200-00000<br>delivery@macrest.sa</p>
+          </div>
+        </div>
+        <div class="socials">
+          <a href="#"><i class="fa-brands x-twitter"></i></a>
+          <a href="#"><i class="fa-brands instagram"></i></a>
+          <a href="#"><i class="fa-brands snapchat"></i></a>
+          <a href="#"><i class="fa-brands tiktok"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- التذييل -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="logo-mark">M</div>
+        <span>MAC <strong>rest</strong></span>
+        <p>أطيب المأكولات، أسرع التوصيل، في جدة وفي كل مكان.</p>
+      </div>
+      <div class="footer-links">
+        <div class="link-group">
+          <h4>القائمة</h4>
+          <ul>
+            <li><a href="#menu">الأطباق الرئيسية</a></li>
+            <li><a href="#menu">السلطات والمقبلات</a></li>
+            <li><a href="#menu">المشروبات والحلويات</a></li>
+            <li><a href="#offers">العروض الأسبوعية</a></li>
+          </ul>
+        </div>
+        <div class="link-group">
+          <h4>المساعدة</h4>
+          <ul>
+            <li><a href="#branches">الفروع والتوصيل</a></li>
+            <li><a href="#contact">اتصل بنا</a></li>
+            <li><a href="#">سياسة الخصوصية</a></li>
+            <li><a href="#">شروط الاستخدام</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-newsletter">
+        <h4>انضم لقائمتنا البريدية</h4>
+        <p>تصلك أحدث العروض والوصفات الجديدة مباشرة.</p>
+        <form class="newsletter-form">
+          <input type="email" placeholder="بريدك الإلكتروني" required />
+          <button type="submit">انضمام</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> MAC rest. جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <script src="js/menu-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
